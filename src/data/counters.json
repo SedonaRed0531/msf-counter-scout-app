@@ -1,0 +1,82 @@
+[
+  {
+    "enemy": "Cabal + Mephisto",
+    "counter": "Spider Society",
+    "baseRate": 74,
+    "confidence": "Medium",
+    "minPunchRatio": 0.82,
+    "mode": "Cosmic Crucible",
+    "killOrder": ["Namor", "Iron Patriot", "Leader", "Mephisto"],
+    "notes": "Strong control and sustain. Avoid large punch-ups if Mephisto is much bigger than your Peter B. Parker."
+  },
+  {
+    "enemy": "Cabal + Mephisto",
+    "counter": "Illuminati",
+    "baseRate": 69,
+    "confidence": "Medium",
+    "minPunchRatio": 0.9,
+    "mode": "Cosmic Crucible",
+    "killOrder": ["Iron Patriot", "Namor", "Leader"],
+    "notes": "Works best with clean cooldowns. Consider a small sack if the room bonus gives Cabal too much opening pressure."
+  },
+  {
+    "enemy": "Cabal + Mephisto",
+    "counter": "X-Treme X-Men",
+    "baseRate": 64,
+    "confidence": "Low",
+    "minPunchRatio": 0.95,
+    "mode": "Cosmic Crucible",
+    "killOrder": ["Namor", "Leader", "Mephisto"],
+    "notes": "Can win near even power, but the matchup is swingy when Forge or Nightcrawler gets disrupted early."
+  },
+  {
+    "enemy": "Mercs for Money",
+    "counter": "Out of Time",
+    "baseRate": 81,
+    "confidence": "High",
+    "minPunchRatio": 0.78,
+    "mode": "War",
+    "killOrder": ["Deadpool", "Pandapool", "Old Man Logan"],
+    "notes": "Reliable War answer when Captain America and Black Knight are healthy. Watch revive chains."
+  },
+  {
+    "enemy": "Mercs for Money",
+    "counter": "Alpha Flight",
+    "baseRate": 70,
+    "confidence": "Medium",
+    "minPunchRatio": 0.86,
+    "mode": "War",
+    "killOrder": ["Pandapool", "Deadpool", "Daken"],
+    "notes": "Good into moderate defenses. Less safe into oversized Old Man Logan."
+  },
+  {
+    "enemy": "Hive-Mind",
+    "counter": "Spider Society",
+    "baseRate": 84,
+    "confidence": "High",
+    "minPunchRatio": 0.72,
+    "mode": "Cosmic Crucible",
+    "killOrder": ["Red Goblin", "Gwenom", "Void Knight"],
+    "notes": "Control and cleanses line up well. Keep stun pressure on Red Goblin whenever possible."
+  },
+  {
+    "enemy": "Secret Defenders",
+    "counter": "X-Treme X-Men",
+    "baseRate": 79,
+    "confidence": "High",
+    "minPunchRatio": 0.8,
+    "mode": "Cosmic Crucible",
+    "killOrder": ["Black Cat", "Robbie Reyes", "Ms. Marvel Hard Light"],
+    "notes": "Nightcrawler tempo is the key. Bigger Black Cat teams need more caution."
+  },
+  {
+    "enemy": "Superior Six",
+    "counter": "Hive-Mind",
+    "baseRate": 73,
+    "confidence": "Medium",
+    "minPunchRatio": 0.86,
+    "mode": "War",
+    "killOrder": ["Doctor Octopus", "Green Goblin Classic", "Kraven"],
+    "notes": "Can be messy if exposed lands badly. Target summons only when they block key attacks."
+  }
+]
