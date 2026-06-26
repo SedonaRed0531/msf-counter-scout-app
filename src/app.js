@@ -61,10 +61,10 @@ function renderRoster() {
 }
 
 function populateLists() {
-  document.querySelector("#enemyTeams").innerHTML = unique(counters.map((item) => item.enemy))
+  document.querySelector("#enemyTeams").innerHTML = unique(counters.map((item) => item.enemyTeam))
     .map((team) => `<option value="${escapeHtml(team)}"></option>`)
     .join("");
-  document.querySelector("#counterTeams").innerHTML = unique([...counters.map((item) => item.counter), ...roster.map((item) => item.team)])
+  document.querySelector("#counterTeams").innerHTML = unique([...counters.map((item) => item.counterTeam), ...roster.map((item) => item.team)])
     .map((team) => `<option value="${escapeHtml(team)}"></option>`)
     .join("");
 }
@@ -97,28 +97,32 @@ function renderResults(recommendations, enemyPower) {
 
   results.className = "";
   resultCount.textContent = `${recommendations.length} counter${recommendations.length === 1 ? "" : "s"}`;
-  usedCounter.value = recommendations[0].counter;
+  usedCounter.value = recommendations[0].counterTeam;
   results.innerHTML = recommendations.map((item) => {
     const punch = item.userPower - enemyPower;
     const punchLabel = punch >= 0 ? `${formatPower(punch)} punch down` : `${formatPower(Math.abs(punch))} punch up`;
     const riskClass = item.rate < 55 ? "avoid" : "";
+    const killOrder = item.killOrder === "TBD" ? [] : item.killOrder.split(/\s*(?:>|,|;)\s*/).filter(Boolean);
     return `
       <article class="result-card">
         <div class="score" style="--score: ${item.rate}%"><span>${item.rate}%</span></div>
         <div>
-          <h3>${escapeHtml(item.counter)}</h3>
+          <h3>${escapeHtml(item.counterTeam)}</h3>
           <div class="meta">
             <span class="tag">${item.owned ? "In your roster" : "Not entered"}</span>
             <span class="tag">Your power: ${formatPower(item.userPower)}</span>
             <span class="tag">${punchLabel}</span>
             <span class="tag">Confidence: ${escapeHtml(item.confidence)}</span>
+            <span class="tag">Rank: ${escapeHtml(item.rank)}</span>
+            ${item.room !== "" ? `<span class="tag">Room ${escapeHtml(item.room)}</span>` : ""}
+            <span class="tag">${escapeHtml(item.source)} ${escapeHtml(item.lastUpdated)}</span>
             ${item.learnedCount ? `<span class="tag">${item.learnedCount} saved local result${item.learnedCount === 1 ? "" : "s"}</span>` : ""}
           </div>
           <p class="notes ${riskClass}">${escapeHtml(item.notes)}</p>
         </div>
         <div>
           <strong>Suggested kill order</strong>
-          <ol class="mini-list">${item.killOrder.map((target) => `<li>${escapeHtml(target)}</li>`).join("")}</ol>
+          ${killOrder.length ? `<ol class="mini-list">${killOrder.map((target) => `<li>${escapeHtml(target)}</li>`).join("")}</ol>` : `<p class="notes">TBD</p>`}
         </div>
       </article>
     `;
@@ -132,7 +136,7 @@ document.querySelector("#addTeam").addEventListener("click", () => {
 });
 
 document.querySelector("#loadExample").addEventListener("click", () => {
-  enemyTeamInput.value = "Cabal + Mephisto";
+  enemyTeamInput.value = "Absolute A Force";
   enemyPowerInput.value = 3200000;
   modeInput.value = "Cosmic Crucible";
   document.querySelector("#battleContext").value = "Room 3, no sack";
